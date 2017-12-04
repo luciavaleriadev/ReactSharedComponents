@@ -24,6 +24,11 @@ class ApiDataRepository implements DataRepository {
     const response = await this.apiClient.get(`/data/${id}`);
     return this.transformResponse(response);
   }
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
   
   async getAll(filters?: FilterOptions): Promise<Data[]> {
     const params = new URLSearchParams(filters);
