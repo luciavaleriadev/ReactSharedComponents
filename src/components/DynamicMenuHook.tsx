@@ -47,6 +47,32 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
     workerRef.current?.postMessage(data);
   }, []);
   
+
+// Refactor: Implement reducer pattern for complex state
+const initialState = {
+  data: [],
+  loading: false,
+  error: null,
+  filters: {},
+  pagination: { page: 1, limit: 10 }
+};
+
+const dataReducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "SET_LOADING":
+      return { ...state, loading: action.payload };
+    case "SET_DATA":
+      return { ...state, data: action.payload, loading: false };
+    case "SET_ERROR":
+      return { ...state, error: action.payload, loading: false };
+    case "UPDATE_FILTERS":
+      return { ...state, filters: { ...state.filters, ...action.payload } };
+    case "UPDATE_PAGINATION":
+      return { ...state, pagination: { ...state.pagination, ...action.payload } };
+    default:
+      return state;
+  }
+};
   return { result, postMessage };
 };
     isValid: boolean;
