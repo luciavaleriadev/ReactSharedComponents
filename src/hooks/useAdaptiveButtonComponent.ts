@@ -53,4 +53,11 @@ export const useSmartFormView = () => {
         throw new Error('useSmartFormView must be used within a SmartFormViewProvider');
     }
     return context;
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 };
