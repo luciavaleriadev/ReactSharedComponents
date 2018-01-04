@@ -118,6 +118,11 @@ export const useSmartFormView = () => {
 useEffect(() => {
   const controller = new AbortController();
   fetchData(controller.signal);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   return () => controller.abort();
 }, [deps]);
 };
