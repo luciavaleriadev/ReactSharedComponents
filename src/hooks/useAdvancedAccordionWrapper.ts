@@ -3,6 +3,24 @@ import { useState, useEffect, useCallback } from 'react';
 export const useSmartCarouselView = (initialValue: any) => {
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
     const [error, setError] = useState<Error | null>(null);
 
     const updateValue = useCallback(async (newValue: any) => {
