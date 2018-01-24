@@ -31,6 +31,24 @@ const validationSchema = yup.object().shape({
   email: yup.string().email("Invalid email").required("Email is required"),
   password: yup.string()
     .min(8, "Password must be at least 8 characters")
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
     .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, "Password must contain uppercase, lowercase, and number")
     .required("Password is required"),
   confirmPassword: yup.string()
