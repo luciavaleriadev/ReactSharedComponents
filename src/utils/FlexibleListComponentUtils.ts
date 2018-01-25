@@ -28,6 +28,29 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
     error: string | null;
 }
 
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
 interface FlexibleDropdownContextAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
