@@ -24,6 +24,11 @@ const AdaptivePanelViewContext = createContext<{
 
 const AdaptivePanelViewReducer = (state: AdaptivePanelViewState, action: AdaptivePanelViewAction): AdaptivePanelViewState => {
     switch (action.type) {
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
