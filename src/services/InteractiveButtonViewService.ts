@@ -98,6 +98,13 @@ const initialState: AdvancedFormContextState = {
 };
 
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 // Feat: Implement advanced state management with immer and zustand
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
