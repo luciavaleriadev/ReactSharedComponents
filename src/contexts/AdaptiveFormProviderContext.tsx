@@ -4,6 +4,13 @@ import React, { createContext, useContext, useReducer, ReactNode } from 'react';
  * @api {post} /api/data Create new data entry
  * @apiName CreateData
  * @apiGroup Data
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * @apiVersion 1.0.0
  * 
  * @apiParam {String} name Required. The name of the data entry
