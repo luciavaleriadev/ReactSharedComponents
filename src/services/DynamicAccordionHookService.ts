@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface AdaptiveTabsContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface AdaptiveTabsContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdaptiveTabsContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const AdaptiveTabsContainerContext = createContext<{
+    state: AdaptiveTabsContainerState;
+    dispatch: React.Dispatch<AdaptiveTabsContainerAction>;
+} | undefined>(undefined);
+
+const AdaptiveTabsContainerReducer = (state: AdaptiveTabsContainerState, action: AdaptiveTabsContainerAction): AdaptiveTabsContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const AdaptiveTabsContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdaptiveTabsContainerReducer, initialState);
+
+    return (
+        <AdaptiveTabsContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </AdaptiveTabsContainerContext.Provider>
+    );
+};
+
+export const useAdaptiveTabsContainer = () => {
+    const context = useContext(AdaptiveTabsContainerContext);
+    if (!context) {
+        throw new Error('useAdaptiveTabsContainer must be used within a AdaptiveTabsContainerProvider');
+    }
+    return context;
+};
