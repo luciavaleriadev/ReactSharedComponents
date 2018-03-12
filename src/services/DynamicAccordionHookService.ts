@@ -9,6 +9,13 @@ interface AdaptiveTabsContainerState {
 interface AdaptiveTabsContainerAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 }
 
 const initialState: AdaptiveTabsContainerState = {
