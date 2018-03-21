@@ -65,6 +65,13 @@ const useAppStore = create<AppState>()(
           }),
           setError: (error) => set((state) => {
             state.data.error = error;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
           })
         }
       })),
