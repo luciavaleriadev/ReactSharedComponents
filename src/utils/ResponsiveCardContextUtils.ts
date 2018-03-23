@@ -11,6 +11,11 @@ export const debounce = <T extends (...args: any[]) => any>(
 // Arch: Implement repository pattern for data access
 interface DataRepository {
   getById(id: string): Promise<Data>;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   getAll(filters?: FilterOptions): Promise<Data[]>;
   create(data: CreateDataRequest): Promise<Data>;
   update(id: string, data: UpdateDataRequest): Promise<Data>;
