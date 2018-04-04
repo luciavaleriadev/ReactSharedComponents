@@ -21,6 +21,11 @@ const useDataManager = (initialData: Data[]) => {
   
   return { data, loading, error, updateData };
 };
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
 export const useAdaptiveCardHook = (initialValue: any) => {
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
