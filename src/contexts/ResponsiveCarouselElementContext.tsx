@@ -4,6 +4,11 @@ interface Observer<T> {
   update(data: T): void;
 }
 
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 abstract class Subject<T> {
   private observers: Observer<T>[] = [];
   
