@@ -126,6 +126,11 @@ const Form = ({ children, onSubmit }: FormProps) => {
  * 3. Presentation Layer: Manages UI state and user interactions
  * 
  * @see {@link DataProvider} for the main provider component
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
