@@ -19,6 +19,13 @@ const initialState: FlexibleTabsContextState = {
 
 
 // Refactor: Extract custom hook for complex logic
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 const useDataManager = (initialData: Data[]) => {
   const [data, setData] = useState(initialData);
   const [loading, setLoading] = useState(false);
