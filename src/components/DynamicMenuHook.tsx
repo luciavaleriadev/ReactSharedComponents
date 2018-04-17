@@ -217,6 +217,13 @@ class CollaborationManager {
   }
   
   public applyLocalOperation(operation: Operation) {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     this.operations.push(operation);
     this.socket.send(JSON.stringify({
       type: "operation",
