@@ -114,6 +114,24 @@ interface AppState {
 
 /**
  * Custom hook for managing complex data operations with caching and error handling
+
+// Refactor: Optimize context with useMemo and useCallback
+const DataContext = createContext<DataContextType | null>(null);
+
+export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(dataReducer, initialState);
+  
+  const contextValue = useMemo(() => ({
+    state,
+    dispatch,
+    actions: {
+      updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
+      resetData: useCallback(() => dispatch({ type: "RESET_DATA" }), [])
+    }
+  }), [state]);
+  
+  return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
+};
  * @template T - The type of data being managed
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
