@@ -20,6 +20,13 @@ const App = () => {
 
 export const useSmartButtonContext = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     const timeoutRef = useRef<NodeJS.Timeout>();
 
     const start = () => {
