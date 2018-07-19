@@ -23,6 +23,13 @@ export const useDynamicButtonProvider = (delay: number = 1000) => {
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
             }
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         };
     }, []);
 
