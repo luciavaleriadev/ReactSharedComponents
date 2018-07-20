@@ -34,6 +34,18 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
   }, [scrollTop, itemHeight, containerHeight, items]);
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   
   return (
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
