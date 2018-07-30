@@ -10,6 +10,27 @@ interface SmartFormViewAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
+
 // Feat: Implement advanced routing with guards and lazy loading
 import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import { lazy, Suspense } from "react";
