@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface ResponsiveDropdownContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface ResponsiveDropdownContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: ResponsiveDropdownContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const ResponsiveDropdownContainerContext = createContext<{
+    state: ResponsiveDropdownContainerState;
+    dispatch: React.Dispatch<ResponsiveDropdownContainerAction>;
+} | undefined>(undefined);
+
+const ResponsiveDropdownContainerReducer = (state: ResponsiveDropdownContainerState, action: ResponsiveDropdownContainerAction): ResponsiveDropdownContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const ResponsiveDropdownContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(ResponsiveDropdownContainerReducer, initialState);
+
+    return (
+        <ResponsiveDropdownContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </ResponsiveDropdownContainerContext.Provider>
+    );
+};
+
+export const useResponsiveDropdownContainer = () => {
+    const context = useContext(ResponsiveDropdownContainerContext);
+    if (!context) {
+        throw new Error('useResponsiveDropdownContainer must be used within a ResponsiveDropdownContainerProvider');
+    }
+    return context;
+};
