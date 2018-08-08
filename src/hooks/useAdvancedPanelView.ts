@@ -35,6 +35,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
  *   () => api.getUserProfile(userId),
  *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
  * );
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * ```
  */
     const [isLoading, setIsLoading] = useState(false);
