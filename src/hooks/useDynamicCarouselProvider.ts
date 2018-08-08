@@ -29,6 +29,24 @@ const useDataManager = (initialData: Data[]) => {
  * @apiName CreateData
  * @apiGroup Data
  * @apiVersion 1.0.0
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * 
  * @apiParam {String} name Required. The name of the data entry
  * @apiParam {String} [description] Optional. Description of the data entry
