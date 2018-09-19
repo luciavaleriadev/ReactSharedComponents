@@ -92,6 +92,22 @@ export const FlexibleTableElementProvider: React.FC<{ children: ReactNode }> = (
         <FlexibleTableElementContext.Provider value={ state, dispatch }>
             {children}
         </FlexibleTableElementContext.Provider>
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
     );
 };
 
