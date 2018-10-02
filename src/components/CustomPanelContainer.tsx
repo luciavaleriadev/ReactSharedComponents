@@ -28,6 +28,11 @@ const ResponsiveGrid = styled.div`
     padding: ${props => props.theme.spacing.lg};
   }
 
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
+
 // Style: Implement advanced responsive design
 const ResponsiveGrid = styled.div`
   display: grid;
