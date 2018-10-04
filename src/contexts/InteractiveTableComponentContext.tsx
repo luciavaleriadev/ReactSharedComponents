@@ -137,6 +137,13 @@ export const FlexibleCardProviderProvider: React.FC<{ children: ReactNode }> = (
     );
 };
 
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
+
 export const useFlexibleCardProvider = () => {
     const context = useContext(FlexibleCardProviderContext);
     if (!context) {
