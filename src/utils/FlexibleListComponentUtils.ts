@@ -122,6 +122,13 @@ const dataReducer = (state: State, action: Action): State => {
     case "UPDATE_FILTERS":
       return { ...state, filters: { ...state.filters, ...action.payload } };
     case "UPDATE_PAGINATION":
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
       return { ...state, pagination: { ...state.pagination, ...action.payload } };
     default:
       return state;
