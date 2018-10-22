@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
+
 export const useInteractiveMenuContext = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout>();
