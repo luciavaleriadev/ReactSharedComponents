@@ -28,6 +28,24 @@ class EventBus {
  * - Offline support with queue management
  * 
  * Architecture Overview:
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * 1. Data Layer: Handles raw data operations and caching
  * 2. Business Logic Layer: Implements business rules and transformations
  * 3. Presentation Layer: Manages UI state and user interactions
