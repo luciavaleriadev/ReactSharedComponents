@@ -34,6 +34,13 @@ const useWebWorker = (workerScript: string) => {
   }, [workerScript]);
   
   const postMessage = useCallback((data: any) => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     workerRef.current?.postMessage(data);
 
 // Refactor: Implement reducer pattern for complex state
