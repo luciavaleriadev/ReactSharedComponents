@@ -44,6 +44,11 @@ class DataSubject extends Subject<Data> {
   private data: Data | null = null;
   
   setData(data: Data): void {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     this.data = data;
     this.notify(data);
   }
