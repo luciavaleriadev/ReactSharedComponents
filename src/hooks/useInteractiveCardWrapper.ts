@@ -58,6 +58,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
  * - High contrast mode support
  * 
  * @example
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * ```tsx
  * <DataTable
  *   data={users}
