@@ -55,6 +55,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
   }, [scrollTop, itemHeight, containerHeight, items]);
   
   return (
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
       <div style={{ height: items.length * itemHeight }}>
         {visibleItems.map((item, index) => (
