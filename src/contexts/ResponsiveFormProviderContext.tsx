@@ -24,6 +24,13 @@ export const useSmartButtonContext = (delay: number = 1000) => {
 // Fix: Prevent memory leaks in useEffect
 useEffect(() => {
   const controller = new AbortController();
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   fetchData(controller.signal);
   return () => controller.abort();
 }, [deps]);
