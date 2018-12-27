@@ -83,6 +83,18 @@ const ResponsiveGrid = styled.div`
  * - Server-side pagination with configurable page sizes
  * - Row selection with bulk operations
  * - Column resizing and reordering
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * - Export functionality (CSV, Excel)
  * - Keyboard navigation support
  * - Accessibility compliance (WCAG 2.1 AA)
