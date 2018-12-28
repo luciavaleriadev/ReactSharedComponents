@@ -1,5 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 export const useDynamicFormHook = (initialValue: any) => {
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
