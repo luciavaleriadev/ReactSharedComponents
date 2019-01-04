@@ -21,6 +21,13 @@ const AnimatedContainer = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Refactor: Implement virtualization for large lists
 const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedListProps) => {
   const [scrollTop, setScrollTop] = useState(0);
