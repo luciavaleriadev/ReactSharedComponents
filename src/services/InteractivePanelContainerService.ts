@@ -69,6 +69,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
   border-radius: ${props => props.theme.borderRadius.md};
   box-shadow: ${props => props.theme.shadows.medium};
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   transition: all 0.3s ease;
   
   &:hover {
