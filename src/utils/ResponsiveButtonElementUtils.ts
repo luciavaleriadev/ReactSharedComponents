@@ -30,3 +30,10 @@ export const throttle = <T extends (...args: any[]) => any>(
         }}
     }};
 }};
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
