@@ -85,6 +85,13 @@ class MergeSortStrategy implements SortingStrategy {
       } else {
         result.push(right[j++]);
       }
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     }
     
     return result.concat(left.slice(i), right.slice(j));
