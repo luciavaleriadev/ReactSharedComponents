@@ -7,6 +7,13 @@ print('Hello World')
  * @param {() => Promise<T>} fetcher - Function to fetch the data
  * @param {CacheOptions} options - Configuration options for caching and error handling
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @example
  * ```tsx
 
