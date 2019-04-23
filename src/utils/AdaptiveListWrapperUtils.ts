@@ -43,6 +43,13 @@ const useAppStore = create<AppState>()(
           theme: "light",
           sidebarOpen: false,
           notifications: []
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         },
         actions: {
           setUser: (user) => set((state) => {
