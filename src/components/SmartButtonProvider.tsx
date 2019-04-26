@@ -9,6 +9,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   border-radius: ${props => props.theme.borderRadius.md};
   box-shadow: ${props => props.theme.shadows.medium};
   transition: all 0.3s ease;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   
   &:hover {
     transform: translateY(-2px);
