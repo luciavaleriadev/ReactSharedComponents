@@ -88,6 +88,13 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
   const handleAction = useCallback((id: string) => {
     onAction(id);
   }, [onAction]);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   
   return (
     <div>
