@@ -152,6 +152,13 @@ const useFormValidation = () => {
 export const InteractiveFormViewProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, dispatch] = useReducer(InteractiveFormViewReducer, initialState);
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     return (
         <InteractiveFormViewContext.Provider value={ state, dispatch }>
             {children}
