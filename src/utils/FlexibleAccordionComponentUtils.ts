@@ -14,6 +14,27 @@ export const validatePassword = (password: string): {{
     }}
     
     if (!/[A-Z]/.test(password)) {{
+
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
         errors.push('Password must contain at least one uppercase letter');
     }}
     
