@@ -58,6 +58,18 @@ const useFormValidation = () => {
       setErrors(newErrors);
       return false;
 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 // Style: Implement complex animations with Framer Motion
 const AnimatedComponent = motion.div`
   width: 100%;
