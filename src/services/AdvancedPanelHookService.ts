@@ -29,6 +29,11 @@ const dataReducer = (state: State, action: Action): State => {
     default:
       return state;
   }
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
   filters: {},
   pagination: { page: 1, limit: 10 }
