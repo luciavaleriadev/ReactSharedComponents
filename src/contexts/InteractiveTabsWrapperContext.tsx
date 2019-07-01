@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface AdvancedAccordionHookState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface AdvancedAccordionHookAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdvancedAccordionHookState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const AdvancedAccordionHookContext = createContext<{
+    state: AdvancedAccordionHookState;
+    dispatch: React.Dispatch<AdvancedAccordionHookAction>;
+} | undefined>(undefined);
+
+const AdvancedAccordionHookReducer = (state: AdvancedAccordionHookState, action: AdvancedAccordionHookAction): AdvancedAccordionHookState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const AdvancedAccordionHookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdvancedAccordionHookReducer, initialState);
+
+    return (
+        <AdvancedAccordionHookContext.Provider value={ state, dispatch }>
+            {children}
+        </AdvancedAccordionHookContext.Provider>
+    );
+};
+
+export const useAdvancedAccordionHook = () => {
+    const context = useContext(AdvancedAccordionHookContext);
+    if (!context) {
+        throw new Error('useAdvancedAccordionHook must be used within a AdvancedAccordionHookProvider');
+    }
+    return context;
+};
