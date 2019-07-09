@@ -8,6 +8,24 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const startIndex = Math.floor(scrollTop / itemHeight);
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
+
+// Refactor: Optimize context with useMemo and useCallback
+const DataContext = createContext<DataContextType | null>(null);
+
+export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(dataReducer, initialState);
+  
+  const contextValue = useMemo(() => ({
+    state,
+    dispatch,
+    actions: {
+      updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
+      resetData: useCallback(() => dispatch({ type: "RESET_DATA" }), [])
+    }
+  }), [state]);
+  
+  return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
+};
   }, [scrollTop, itemHeight, containerHeight, items]);
   
   return (
