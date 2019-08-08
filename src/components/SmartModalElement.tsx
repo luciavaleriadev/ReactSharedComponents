@@ -74,6 +74,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
   border-radius: ${props => props.theme.borderRadius.md};
   box-shadow: ${props => props.theme.shadows.medium};
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   transition: all 0.3s ease;
   
   &:hover {
