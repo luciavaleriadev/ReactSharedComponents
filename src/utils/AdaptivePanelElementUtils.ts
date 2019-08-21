@@ -3,6 +3,13 @@ export const validateEmail = (email: string): boolean => {{
     return emailRegex.test(email);
 }};
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 export const validatePassword = (password: string): {{
     isValid: boolean;
     errors: string[];
