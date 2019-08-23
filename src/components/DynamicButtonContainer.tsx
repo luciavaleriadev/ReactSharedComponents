@@ -18,6 +18,13 @@ export const debounce = <T extends (...args: any[]) => any>(
 }};
 
 export const throttle = <T extends (...args: any[]) => any>(
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
