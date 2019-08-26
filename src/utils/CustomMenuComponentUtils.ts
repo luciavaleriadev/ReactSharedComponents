@@ -23,6 +23,24 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
   }, [scrollTop, itemHeight, containerHeight, items]);
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   
   return (
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
