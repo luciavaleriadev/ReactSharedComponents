@@ -5,6 +5,11 @@ export const useInteractiveMenuContext = (delay: number = 1000) => {
     const timeoutRef = useRef<NodeJS.Timeout>();
 
     const start = () => {
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
             setIsActive(false);
