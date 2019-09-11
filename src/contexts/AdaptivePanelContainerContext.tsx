@@ -42,6 +42,13 @@ class EventBus {
   }
 }
 
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
+
 const eventBus = new EventBus();
             setValue(newValue);
         } catch (err) {
