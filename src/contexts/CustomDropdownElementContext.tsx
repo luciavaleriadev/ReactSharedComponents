@@ -60,6 +60,11 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
         setIsActive(false);
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         }
     };
 
