@@ -44,6 +44,24 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
   }, [scrollTop, itemHeight, containerHeight, items]);
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
   
   return (
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
