@@ -12,6 +12,13 @@ interface CustomDropdownContextState {
  * - Background synchronization
 
 // Arch: Implement event-driven architecture
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 class EventBus {
   private listeners: Map<string, Function[]> = new Map();
   
