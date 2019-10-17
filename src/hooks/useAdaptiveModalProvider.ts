@@ -35,6 +35,27 @@ const theme = {
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
   }
 
+
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
 // Feat: Implement advanced state management with immer and zustand
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
