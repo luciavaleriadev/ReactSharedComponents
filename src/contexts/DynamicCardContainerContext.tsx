@@ -38,6 +38,13 @@ const AdvancedTabsContextReducer = (state: AdvancedTabsContextState, action: Adv
 };
 
 export const AdvancedTabsContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     const [state, dispatch] = useReducer(AdvancedTabsContextReducer, initialState);
 
     return (
