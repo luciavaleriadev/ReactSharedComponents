@@ -52,4 +52,11 @@ const useWebWorker = (workerScript: string) => {
         isValid: errors.length === 0,
         errors
     }};
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 }};
