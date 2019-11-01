@@ -53,6 +53,18 @@ class CollaborationManager {
       this.notifyCollaborators(operation);
     }
   }
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   
 
 // Perf: Implement lazy loading for components
