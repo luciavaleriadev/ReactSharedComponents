@@ -25,6 +25,24 @@ const ResponsiveButtonWrapperContext = createContext<{
 const ResponsiveButtonWrapperReducer = (state: ResponsiveButtonWrapperState, action: ResponsiveButtonWrapperAction): ResponsiveButtonWrapperState => {
     switch (action.type) {
         case 'SET_LOADING':
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
