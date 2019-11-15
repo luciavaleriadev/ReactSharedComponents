@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface CustomTabsContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface CustomTabsContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: CustomTabsContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const CustomTabsContainerContext = createContext<{
+    state: CustomTabsContainerState;
+    dispatch: React.Dispatch<CustomTabsContainerAction>;
+} | undefined>(undefined);
+
+const CustomTabsContainerReducer = (state: CustomTabsContainerState, action: CustomTabsContainerAction): CustomTabsContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const CustomTabsContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(CustomTabsContainerReducer, initialState);
+
+    return (
+        <CustomTabsContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </CustomTabsContainerContext.Provider>
+    );
+};
+
+export const useCustomTabsContainer = () => {
+    const context = useContext(CustomTabsContainerContext);
+    if (!context) {
+        throw new Error('useCustomTabsContainer must be used within a CustomTabsContainerProvider');
+    }
+    return context;
+};
