@@ -6,6 +6,13 @@ interface FlexibleTableWrapperState {
     error: string | null;
 }
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 interface FlexibleTableWrapperAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
