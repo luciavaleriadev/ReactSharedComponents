@@ -80,6 +80,22 @@ const SmartModalElementReducer = (state: SmartModalElementState, action: SmartMo
     }
 };
 
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
+
 export const SmartModalElementProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, dispatch] = useReducer(SmartModalElementReducer, initialState);
 
