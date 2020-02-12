@@ -45,6 +45,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
     transform: translateY(-2px);
     box-shadow: ${props => props.theme.shadows.large};
   }
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   
   @media (max-width: ${props => props.theme.breakpoints.md}) {
     flex-direction: row;
