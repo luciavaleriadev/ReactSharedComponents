@@ -87,6 +87,24 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
 // Perf: Use Web Worker for heavy computations
 const useWebWorker = (workerScript: string) => {
   const workerRef = useRef<Worker | null>(null);
+
+// Refactor: Optimize context with useMemo and useCallback
+const DataContext = createContext<DataContextType | null>(null);
+
+export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(dataReducer, initialState);
+  
+  const contextValue = useMemo(() => ({
+    state,
+    dispatch,
+    actions: {
+      updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
+      resetData: useCallback(() => dispatch({ type: "RESET_DATA" }), [])
+    }
+  }), [state]);
+  
+  return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
+};
   const [result, setResult] = useState(null);
   
   useEffect(() => {
