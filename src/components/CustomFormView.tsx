@@ -21,6 +21,18 @@ import { useState, useEffect, useRef } from 'react';
  */
 
 export const useInteractivePanelHook = (delay: number = 1000) => {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     const [isActive, setIsActive] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout>();
 
