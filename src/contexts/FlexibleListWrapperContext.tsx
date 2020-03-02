@@ -61,4 +61,11 @@ class DataSubject extends Subject<Data> {
  * curl -X POST http://api.example.com/data \
  *   -H "Content-Type: application/json" \
  *   -d '{"name": "Example", "description": "Test data"}'
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  */
