@@ -5,6 +5,13 @@ export const useDynamicMenuWrapper = (delay: number = 1000) => {
     const timeoutRef = useRef<NodeJS.Timeout>();
 
     const start = () => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
             setIsActive(false);
