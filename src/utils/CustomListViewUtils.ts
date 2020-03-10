@@ -46,6 +46,11 @@ const useDebouncedSearch = (delay: number = 300) => {
     const timer = setTimeout(() => {
       setDebouncedTerm(searchTerm);
     }, delay);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     
     return () => clearTimeout(timer);
   }, [searchTerm, delay]);
