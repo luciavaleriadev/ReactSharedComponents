@@ -89,6 +89,13 @@ const useFormValidation = () => {
       const newErrors = {};
       validationError.inner.forEach(error => {
         newErrors[error.path] = error.message;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
       });
       setErrors(newErrors);
       return false;
