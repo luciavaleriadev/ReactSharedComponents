@@ -85,6 +85,11 @@ class MergeSortStrategy implements SortingStrategy {
   
   private merge<T>(left: T[], right: T[]): T[] {
     const result = [];
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     let i = 0, j = 0;
     
     while (i < left.length && j < right.length) {
