@@ -87,6 +87,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
  * ```
  */
   border-radius: ${props => props.theme.borderRadius.md};
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   box-shadow: ${props => props.theme.shadows.medium};
   transition: all 0.3s ease;
   
