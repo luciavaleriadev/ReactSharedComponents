@@ -92,6 +92,11 @@ useEffect(() => {
           <div key={item.id} style={{ position: "absolute", top: (startIndex + index) * itemHeight }}>
             {item.content}
           </div>
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         ))}
       </div>
     </div>
