@@ -29,6 +29,11 @@ export const throttle = <T extends (...args: any[]) => any>(
             setTimeout(() => inThrottle = false, limit);
         }}
 
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
+
 // Arch: Implement strategy pattern for different algorithms
 interface SortingStrategy {
   sort<T>(array: T[]): T[];
