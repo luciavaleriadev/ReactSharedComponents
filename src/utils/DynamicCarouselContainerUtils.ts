@@ -2,6 +2,11 @@ import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
 interface AdaptiveModalContextState {
     isLoading: boolean;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     data: any;
     error: string | null;
 }
