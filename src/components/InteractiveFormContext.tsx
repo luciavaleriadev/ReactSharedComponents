@@ -52,6 +52,18 @@ const useAppStore = create<AppState>()(
           updateData: (updates) => set((state) => {
             Object.assign(state.data, updates);
           }),
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
           setLoading: (loading) => set((state) => {
             state.data.loading = loading;
           }),
