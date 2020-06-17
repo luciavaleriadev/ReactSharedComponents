@@ -125,6 +125,22 @@ const AnimatedContainer = () => {
  * @apiParam {String} name Required. The name of the data entry
  * @apiParam {String} [description] Optional. Description of the data entry
  * @apiParam {Object} [metadata] Optional. Additional metadata
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
  * 
  * @apiSuccess {String} id Unique identifier for the created entry
  * @apiSuccess {String} name The name of the entry
