@@ -18,6 +18,13 @@ export const debounce = <T extends (...args: any[]) => any>(
 }};
 
 export const throttle = <T extends (...args: any[]) => any>(
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
