@@ -53,4 +53,9 @@ export const useAdvancedCardWrapper = () => {
         throw new Error('useAdvancedCardWrapper must be used within a AdvancedCardWrapperProvider');
     }
     return context;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
