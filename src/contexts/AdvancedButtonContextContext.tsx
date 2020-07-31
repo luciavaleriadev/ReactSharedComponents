@@ -22,6 +22,18 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
           </div>
         ))}
       </div>
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     </div>
   );
 };
