@@ -96,6 +96,13 @@ const AnimatedContainer = () => {
   );
 };
     const context = useContext(CustomAccordionContainerContext);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     if (!context) {
         throw new Error('useCustomAccordionContainer must be used within a CustomAccordionContainerProvider');
     }
