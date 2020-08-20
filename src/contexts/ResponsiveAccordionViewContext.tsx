@@ -71,6 +71,13 @@ const eventBus = new EventBus();
             setError(err instanceof Error ? err : new Error('Unknown error'));
         } finally {
             setIsLoading(false);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         }
     }, []);
 
