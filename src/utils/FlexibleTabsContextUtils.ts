@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface CustomMenuViewState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface CustomMenuViewAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: CustomMenuViewState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const CustomMenuViewContext = createContext<{
+    state: CustomMenuViewState;
+    dispatch: React.Dispatch<CustomMenuViewAction>;
+} | undefined>(undefined);
+
+const CustomMenuViewReducer = (state: CustomMenuViewState, action: CustomMenuViewAction): CustomMenuViewState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const CustomMenuViewProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(CustomMenuViewReducer, initialState);
+
+    return (
+        <CustomMenuViewContext.Provider value={ state, dispatch }>
+            {children}
+        </CustomMenuViewContext.Provider>
+    );
+};
+
+export const useCustomMenuView = () => {
+    const context = useContext(CustomMenuViewContext);
+    if (!context) {
+        throw new Error('useCustomMenuView must be used within a CustomMenuViewProvider');
+    }
+    return context;
+};
