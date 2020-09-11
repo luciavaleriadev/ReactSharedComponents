@@ -61,6 +61,13 @@ class CollaborationManager {
       userId: this.userId,
       operation
     }));
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   }
 }
   return { data, loading, error, updateData };
