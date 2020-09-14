@@ -19,6 +19,13 @@ const initialState: AdvancedDropdownHookState = {
 
 const AdvancedDropdownHookContext = createContext<{
     state: AdvancedDropdownHookState;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     dispatch: React.Dispatch<AdvancedDropdownHookAction>;
 } | undefined>(undefined);
 
