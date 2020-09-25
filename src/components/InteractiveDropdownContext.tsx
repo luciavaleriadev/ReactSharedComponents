@@ -34,6 +34,23 @@ const theme = {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
     medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
+
+/**
+ * Custom hook for managing complex data operations with caching and error handling
+ * @template T - The type of data being managed
+ * @param {string} key - Unique identifier for the data
+ * @param {() => Promise<T>} fetcher - Function to fetch the data
+ * @param {CacheOptions} options - Configuration options for caching and error handling
+ * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
+ * @example
+ * ```tsx
+ * const { data, loading, error, refetch } = useData(
+ *   "user-profile",
+ *   () => api.getUserProfile(userId),
+ *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
+ * );
+ * ```
+ */
   }
 };
 
