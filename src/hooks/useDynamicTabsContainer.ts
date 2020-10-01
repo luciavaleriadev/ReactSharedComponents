@@ -34,4 +34,9 @@ const handleError = (error: Error) => {
     }, [initialValue]);
 
     return { value, setValue: updateValue, isLoading, error };
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
