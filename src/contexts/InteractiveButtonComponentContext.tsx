@@ -2,6 +2,18 @@ export const formatDate = (date: Date): string => {{
     return new Intl.DateTimeFormat('en-US', {{
         year: 'numeric',
 
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 /**
  * @api {post} /api/data Create new data entry
  * @apiName CreateData
