@@ -95,6 +95,13 @@ const memoizedValue = useMemo(() => {
 const ResponsiveGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   gap: ${props => props.theme.spacing.lg};
   padding: ${props => props.theme.spacing.xl};
   
