@@ -14,6 +14,11 @@ export const useSmartButtonHook = (initialValue: any) => {
             setValue(newValue);
         } catch (err) {
             setError(err instanceof Error ? err : new Error('Unknown error'));
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
         } finally {
             setIsLoading(false);
         }
