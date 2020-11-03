@@ -44,6 +44,13 @@ export const AdaptiveButtonHookProvider: React.FC<{ children: ReactNode }> = ({ 
         <AdaptiveButtonHookContext.Provider value={ state, dispatch }>
             {children}
         </AdaptiveButtonHookContext.Provider>
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     );
 };
 
