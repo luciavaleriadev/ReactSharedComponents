@@ -58,6 +58,13 @@ const AdvancedAccordionHookReducer = (state: AdvancedAccordionHookState, action:
 export const AdvancedAccordionHookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, dispatch] = useReducer(AdvancedAccordionHookReducer, initialState);
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     return (
         <AdvancedAccordionHookContext.Provider value={ state, dispatch }>
             {children}
