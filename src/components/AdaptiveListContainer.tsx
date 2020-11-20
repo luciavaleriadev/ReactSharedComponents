@@ -91,6 +91,24 @@ class ApiDataRepository implements DataRepository {
   async getById(id: string): Promise<Data> {
     const response = await this.apiClient.get(`/data/${id}`);
     return this.transformResponse(response);
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   }
   
   async getAll(filters?: FilterOptions): Promise<Data[]> {
