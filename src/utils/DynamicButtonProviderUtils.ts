@@ -35,6 +35,11 @@ const useDebouncedSearch = (delay: number = 300) => {
 
 // Perf: Use Web Worker for heavy computations
 const useWebWorker = (workerScript: string) => {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   const workerRef = useRef<Worker | null>(null);
   const [result, setResult] = useState(null);
   
