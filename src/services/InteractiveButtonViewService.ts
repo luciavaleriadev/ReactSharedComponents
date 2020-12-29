@@ -31,6 +31,38 @@ const theme = {
   },
   shadows: {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+
+// Arch: Implement event-driven architecture
+class EventBus {
+  private listeners: Map<string, Function[]> = new Map();
+  
+  subscribe(event: string, callback: Function): () => void {
+    if (!this.listeners.has(event)) {
+      this.listeners.set(event, []);
+    }
+    
+    this.listeners.get(event)!.push(callback);
+    
+    return () => {
+      const callbacks = this.listeners.get(event);
+      if (callbacks) {
+        const index = callbacks.indexOf(callback);
+        if (index > -1) {
+          callbacks.splice(index, 1);
+        }
+      }
+    };
+  }
+  
+  publish(event: string, data?: any): void {
+    const callbacks = this.listeners.get(event);
+    if (callbacks) {
+      callbacks.forEach(callback => callback(data));
+    }
+  }
+}
+
+const eventBus = new EventBus();
     medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
   }
