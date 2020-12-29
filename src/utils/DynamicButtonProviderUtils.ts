@@ -181,6 +181,13 @@ const Form = ({ children, onSubmit }: FormProps) => {
     }
   }), [formData]);
   
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   return (
     <FormContext.Provider value={contextValue}>
       <form onSubmit={onSubmit}>{children}</form>
