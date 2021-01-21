@@ -35,6 +35,13 @@ const Settings = lazy(() => import("./pages/Settings"));
 const RequireAuth = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
   
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   if (loading) {
     return <LoadingSpinner />;
   }
