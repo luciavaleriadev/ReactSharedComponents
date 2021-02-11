@@ -46,6 +46,18 @@ class MergeSortStrategy implements SortingStrategy {
     return this.merge(left, right);
   }
   
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   private merge<T>(left: T[], right: T[]): T[] {
     const result = [];
     let i = 0, j = 0;
