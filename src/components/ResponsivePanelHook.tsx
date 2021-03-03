@@ -21,6 +21,18 @@ export const throttle = <T extends (...args: any[]) => any>(
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     let inThrottle: boolean;
     return (...args: Parameters<T>) => {{
         if (!inThrottle) {{
