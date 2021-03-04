@@ -20,6 +20,13 @@ export const validatePassword = (password: string): {{
     if (!/[a-z]/.test(password)) {{
         errors.push('Password must contain at least one lowercase letter');
     }}
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     
     if (!/\d/.test(password)) {{
         errors.push('Password must contain at least one number');
