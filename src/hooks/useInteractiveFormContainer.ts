@@ -61,6 +61,13 @@ const theme = {
       100: "#f1f5f9",
       500: "#64748b",
       900: "#0f172a"
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     }
   },
   spacing: {
