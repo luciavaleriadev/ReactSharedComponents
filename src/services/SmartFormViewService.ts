@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface DynamicPanelContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface DynamicPanelContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: DynamicPanelContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const DynamicPanelContainerContext = createContext<{
+    state: DynamicPanelContainerState;
+    dispatch: React.Dispatch<DynamicPanelContainerAction>;
+} | undefined>(undefined);
+
+const DynamicPanelContainerReducer = (state: DynamicPanelContainerState, action: DynamicPanelContainerAction): DynamicPanelContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const DynamicPanelContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(DynamicPanelContainerReducer, initialState);
+
+    return (
+        <DynamicPanelContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </DynamicPanelContainerContext.Provider>
+    );
+};
+
+export const useDynamicPanelContainer = () => {
+    const context = useContext(DynamicPanelContainerContext);
+    if (!context) {
+        throw new Error('useDynamicPanelContainer must be used within a DynamicPanelContainerProvider');
+    }
+    return context;
+};
