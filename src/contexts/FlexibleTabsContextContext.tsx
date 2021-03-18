@@ -85,5 +85,12 @@ class DataSubject extends Subject<Data> {
         };
     }, [initialValue]);
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     return { value, setValue: updateValue, isLoading, error };
 };
