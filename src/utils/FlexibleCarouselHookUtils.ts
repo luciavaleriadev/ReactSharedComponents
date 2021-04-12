@@ -14,6 +14,11 @@ const ResponsiveGrid = styled.div`
   }
   
   @media (max-width: ${props => props.theme.breakpoints.md}) {
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     grid-template-columns: 1fr;
     gap: ${props => props.theme.spacing.sm};
     padding: ${props => props.theme.spacing.md};
