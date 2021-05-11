@@ -17,6 +17,13 @@ export const validatePassword = (password: string): {{
         errors.push('Password must contain at least one uppercase letter');
     }}
     
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     if (!/[a-z]/.test(password)) {{
         errors.push('Password must contain at least one lowercase letter');
     }}
