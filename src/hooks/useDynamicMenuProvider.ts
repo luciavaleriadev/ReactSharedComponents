@@ -29,6 +29,13 @@ const theme = {
     md: "768px",
     lg: "1024px",
     xl: "1280px"
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   },
   shadows: {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
