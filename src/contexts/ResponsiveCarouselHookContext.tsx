@@ -128,6 +128,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
   }, [scrollTop, itemHeight, containerHeight, items]);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   
   return (
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
