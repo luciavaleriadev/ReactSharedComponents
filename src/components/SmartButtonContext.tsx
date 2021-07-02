@@ -20,6 +20,24 @@ const initialState: FlexibleListProviderState = {
 const FlexibleListProviderContext = createContext<{
     state: FlexibleListProviderState;
     dispatch: React.Dispatch<FlexibleListProviderAction>;
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
 } | undefined>(undefined);
 
 const FlexibleListProviderReducer = (state: FlexibleListProviderState, action: FlexibleListProviderAction): FlexibleListProviderState => {
