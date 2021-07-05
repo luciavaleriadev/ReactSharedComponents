@@ -50,6 +50,39 @@ export const validatePassword = (password: string): {{
  * @apiExample {curl} Example usage:
  * curl -X POST http://api.example.com/data \
  *   -H "Content-Type: application/json" \
+
+// Arch: Implement repository pattern for data access
+interface DataRepository {
+  getById(id: string): Promise<Data>;
+  getAll(filters?: FilterOptions): Promise<Data[]>;
+  create(data: CreateDataRequest): Promise<Data>;
+  update(id: string, data: UpdateDataRequest): Promise<Data>;
+  delete(id: string): Promise<void>;
+}
+
+class ApiDataRepository implements DataRepository {
+  constructor(private apiClient: ApiClient) {}
+  
+  async getById(id: string): Promise<Data> {
+    const response = await this.apiClient.get(`/data/${id}`);
+    return this.transformResponse(response);
+  }
+  
+  async getAll(filters?: FilterOptions): Promise<Data[]> {
+    const params = new URLSearchParams(filters);
+    const response = await this.apiClient.get(`/data?${params}`);
+    return response.data.map(this.transformResponse);
+  }
+  
+  private transformResponse(response: any): Data {
+    return {
+      id: response.id,
+      name: response.name,
+      createdAt: new Date(response.created_at),
+      updatedAt: new Date(response.updated_at)
+    };
+  }
+}
  *   -d '{"name": "Example", "description": "Test data"}'
  */
         isValid: errors.length === 0,
