@@ -21,6 +21,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Arch: Implement repository pattern for data access
 interface DataRepository {
   getById(id: string): Promise<Data>;
