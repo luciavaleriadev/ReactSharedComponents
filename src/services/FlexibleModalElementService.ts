@@ -24,6 +24,11 @@ export const useSmartTabsHook = (initialValue: any) => {
         return () => {
             setValue(initialValue);
         };
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     }, [initialValue]);
 
     return { value, setValue: updateValue, isLoading, error };
