@@ -290,6 +290,13 @@ export const CustomCarouselContextProvider: React.FC<{ children: ReactNode }> = 
 
 export const useCustomCarouselContext = () => {
     const context = useContext(CustomCarouselContextContext);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     if (!context) {
         throw new Error('useCustomCarouselContext must be used within a CustomCarouselContextProvider');
     }
