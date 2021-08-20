@@ -63,6 +63,11 @@ const router = createBrowserRouter([
  * Architecture Overview:
  * 1. Data Layer: Handles raw data operations and caching
  * 2. Business Logic Layer: Implements business rules and transformations
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
  * 3. Presentation Layer: Manages UI state and user interactions
  * 
  * @see {@link DataProvider} for the main provider component
