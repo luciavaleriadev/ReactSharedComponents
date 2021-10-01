@@ -26,6 +26,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }), [state]);
   
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
 };
 
