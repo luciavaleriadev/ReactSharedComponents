@@ -90,6 +90,27 @@ const theme = {
       900: "#1e3a8a"
     },
     secondary: {
+
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
       50: "#f8fafc",
       100: "#f1f5f9",
       500: "#64748b",
