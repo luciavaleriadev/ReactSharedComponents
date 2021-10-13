@@ -20,6 +20,13 @@ export const useInteractiveModalHook = (initialValue: any) => {
     }, []);
 
     useEffect(() => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         // Cleanup effect
         return () => {
             setValue(initialValue);
