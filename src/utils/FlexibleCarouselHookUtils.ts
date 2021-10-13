@@ -141,6 +141,13 @@ class MergeSortStrategy implements SortingStrategy {
     
     while (i < left.length && j < right.length) {
       if (left[i] <= right[j]) {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         result.push(left[i++]);
       } else {
         result.push(right[j++]);
