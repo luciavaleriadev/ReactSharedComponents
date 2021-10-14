@@ -22,6 +22,24 @@ class MergeSortStrategy implements SortingStrategy {
     
     const mid = Math.floor(array.length / 2);
     const left = this.sort(array.slice(0, mid));
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
     const right = this.sort(array.slice(mid));
     
     return this.merge(left, right);
