@@ -144,6 +144,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
  * @apiParam {String} [description] Optional. Description of the data entry
  * @apiParam {Object} [metadata] Optional. Additional metadata
  * 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * @apiSuccess {String} id Unique identifier for the created entry
  * @apiSuccess {String} name The name of the entry
  * @apiSuccess {String} description The description of the entry
