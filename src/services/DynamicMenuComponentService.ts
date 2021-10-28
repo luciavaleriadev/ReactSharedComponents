@@ -18,6 +18,13 @@ export const debounce = <T extends (...args: any[]) => any>(
 }};
 
 export const throttle = <T extends (...args: any[]) => any>(
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
