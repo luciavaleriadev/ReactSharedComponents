@@ -54,6 +54,24 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
 // Refactor: Implement reducer pattern for complex state
 const initialState = {
   data: [],
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   loading: false,
   error: null,
   filters: {},
