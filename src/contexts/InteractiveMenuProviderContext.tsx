@@ -36,6 +36,28 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
 // Style: Implement complex animations with Framer Motion
 const AnimatedComponent = motion.div`
   width: 100%;
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
   height: 200px;
   background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
   border-radius: 12px;
