@@ -120,6 +120,13 @@ class ApiDataRepository implements DataRepository {
 }
     if (!context) {
         throw new Error('useAdvancedTabsContext must be used within a AdvancedTabsContextProvider');
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     }
     return context;
 };
