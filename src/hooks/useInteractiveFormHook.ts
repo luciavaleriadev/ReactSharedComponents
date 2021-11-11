@@ -8,6 +8,27 @@ print('Hello World')
  * @param {CacheOptions} options - Configuration options for caching and error handling
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
 
+
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
 // Fix: Prevent memory leaks in useEffect
 useEffect(() => {
   const controller = new AbortController();
