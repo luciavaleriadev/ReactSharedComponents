@@ -8,6 +8,13 @@ interface ResponsiveListProviderState {
 
 interface ResponsiveListProviderAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     payload?: any;
 }
 
