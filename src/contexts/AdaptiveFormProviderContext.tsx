@@ -119,6 +119,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
       </div>
     </div>
   );
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 };
  * - Optimistic updates for better UX
  * - Background synchronization
