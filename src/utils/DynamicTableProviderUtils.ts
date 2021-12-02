@@ -1,4 +1,11 @@
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Arch: Implement event-driven architecture
 class EventBus {
   private listeners: Map<string, Function[]> = new Map();
