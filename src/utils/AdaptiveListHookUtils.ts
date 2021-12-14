@@ -198,6 +198,24 @@ class EventBus {
 // Perf: Implement debounced search
 const useDebouncedSearch = (delay: number = 300) => {
   const [searchTerm, setSearchTerm] = useState("");
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   const [debouncedTerm, setDebouncedTerm] = useState("");
   
   useEffect(() => {
