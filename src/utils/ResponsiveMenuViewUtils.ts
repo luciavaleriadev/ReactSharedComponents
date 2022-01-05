@@ -49,5 +49,10 @@ useEffect(() => {
 
 const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
 }, [data.id, data.timestamp]);
