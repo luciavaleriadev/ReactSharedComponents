@@ -98,6 +98,13 @@ class QuickSortStrategy implements SortingStrategy {
     
     return [...this.sort(left), pivot, ...this.sort(right)];
   }
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 }
 
 class MergeSortStrategy implements SortingStrategy {
