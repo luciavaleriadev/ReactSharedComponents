@@ -94,6 +94,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
 
 /**
  * Custom hook for managing complex data operations with caching and error handling
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * @template T - The type of data being managed
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
