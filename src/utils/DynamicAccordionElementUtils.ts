@@ -20,6 +20,13 @@ export const validatePassword = (password: string): {{
 
 // Fix: Synchronize state with external data
 useEffect(() => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   if (externalData && externalData.id !== localState.id) {
     setLocalState(externalData);
   }
