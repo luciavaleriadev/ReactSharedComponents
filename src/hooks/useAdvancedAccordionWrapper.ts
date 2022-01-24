@@ -212,6 +212,11 @@ const useAppStore = create<AppState>()(
 /**
  * @api {post} /api/data Create new data entry
  * @apiName CreateData
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  * @apiGroup Data
  * @apiVersion 1.0.0
  * 
