@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface FlexibleCardContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface FlexibleCardContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: FlexibleCardContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const FlexibleCardContainerContext = createContext<{
+    state: FlexibleCardContainerState;
+    dispatch: React.Dispatch<FlexibleCardContainerAction>;
+} | undefined>(undefined);
+
+const FlexibleCardContainerReducer = (state: FlexibleCardContainerState, action: FlexibleCardContainerAction): FlexibleCardContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const FlexibleCardContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(FlexibleCardContainerReducer, initialState);
+
+    return (
+        <FlexibleCardContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </FlexibleCardContainerContext.Provider>
+    );
+};
+
+export const useFlexibleCardContainer = () => {
+    const context = useContext(FlexibleCardContainerContext);
+    if (!context) {
+        throw new Error('useFlexibleCardContainer must be used within a FlexibleCardContainerProvider');
+    }
+    return context;
+};
