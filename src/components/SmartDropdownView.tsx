@@ -51,6 +51,13 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
   const { user } = useAuth();
   
