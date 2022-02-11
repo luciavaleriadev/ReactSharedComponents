@@ -65,6 +65,24 @@ class DataSubject extends Subject<Data> {
   private data: Data | null = null;
   
   setData(data: Data): void {
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
     this.data = data;
     this.notify(data);
   }
