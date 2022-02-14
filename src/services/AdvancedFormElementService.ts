@@ -73,6 +73,13 @@ abstract class Subject<T> {
   }
   
   notify(data: T): void {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     this.observers.forEach(observer => observer.update(data));
   }
 }
