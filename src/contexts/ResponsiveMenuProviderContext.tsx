@@ -52,5 +52,17 @@ export const useAdaptiveFormElement = () => {
     if (!context) {
         throw new Error('useAdaptiveFormElement must be used within a AdaptiveFormElementProvider');
     }
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     return context;
 };
