@@ -1,33 +1,56 @@
-print('Hello World')
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-// Fix: Enhanced error handling
-const handleError = (error: Error) => {
+interface CustomModalContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
 
-// Fix: Enhanced error handling
-const handleError = (error: Error) => {
-  console.error("Component error:", error);
-  setError(error.message);
-  analytics.track("component_error", { error: error.message });
+interface CustomModalContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: CustomModalContextState = {
+    isLoading: false,
+    data: null,
+    error: null
 };
-  console.error("Component error:", error);
-  setError(error.message);
 
-// Perf: Implement lazy loading for components
-const LazyComponent = lazy(() => import("./HeavyComponent"));
+const CustomModalContextContext = createContext<{
+    state: CustomModalContextState;
+    dispatch: React.Dispatch<CustomModalContextAction>;
+} | undefined>(undefined);
 
-const App = () => {
-  const [showHeavy, setShowHeavy] = useState(false);
-  
-  return (
-    <div>
-      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
-      {showHeavy && (
-        <Suspense fallback={<div>Loading...</div>}>
-          <LazyComponent />
-        </Suspense>
-      )}
-    </div>
-  );
+const CustomModalContextReducer = (state: CustomModalContextState, action: CustomModalContextAction): CustomModalContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
 };
-  analytics.track("component_error", { error: error.message });
+
+export const CustomModalContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(CustomModalContextReducer, initialState);
+
+    return (
+        <CustomModalContextContext.Provider value={ state, dispatch }>
+            {children}
+        </CustomModalContextContext.Provider>
+    );
+};
+
+export const useCustomModalContext = () => {
+    const context = useContext(CustomModalContextContext);
+    if (!context) {
+        throw new Error('useCustomModalContext must be used within a CustomModalContextProvider');
+    }
+    return context;
 };
