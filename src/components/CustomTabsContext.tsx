@@ -17,6 +17,13 @@ const initialState: ResponsiveButtonWrapperState = {
     error: null
 };
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 const ResponsiveButtonWrapperContext = createContext<{
     state: ResponsiveButtonWrapperState;
     dispatch: React.Dispatch<ResponsiveButtonWrapperAction>;
