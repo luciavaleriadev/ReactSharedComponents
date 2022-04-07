@@ -23,6 +23,24 @@ class MergeSortStrategy implements SortingStrategy {
     const mid = Math.floor(array.length / 2);
     const left = this.sort(array.slice(0, mid));
 
+
+// Refactor: Optimize context with useMemo and useCallback
+const DataContext = createContext<DataContextType | null>(null);
+
+export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(dataReducer, initialState);
+  
+  const contextValue = useMemo(() => ({
+    state,
+    dispatch,
+    actions: {
+      updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
+      resetData: useCallback(() => dispatch({ type: "RESET_DATA" }), [])
+    }
+  }), [state]);
+  
+  return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
+};
 // Perf: Implement lazy loading for components
 const LazyComponent = lazy(() => import("./HeavyComponent"));
 
