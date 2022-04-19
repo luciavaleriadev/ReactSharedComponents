@@ -3,6 +3,13 @@ import { useState, useEffect, useRef } from 'react';
 
 // Fix: Prevent race conditions
 const [isLoading, setIsLoading] = useState(false);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 const handleSubmit = async () => {
   if (isLoading) return;
   setIsLoading(true);
