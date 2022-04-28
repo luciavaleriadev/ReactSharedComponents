@@ -20,6 +20,18 @@ print('Hello World')
  * @apiError {Object} 401 Unauthorized - Authentication required
  * @apiError {Object} 500 Internal Server Error - Server error
  * 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * @apiExample {curl} Example usage:
  * curl -X POST http://api.example.com/data \
  *   -H "Content-Type: application/json" \
