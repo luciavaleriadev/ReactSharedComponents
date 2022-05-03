@@ -35,6 +35,11 @@ class QuickSortStrategy implements SortingStrategy {
 class MergeSortStrategy implements SortingStrategy {
   sort<T>(array: T[]): T[] {
     if (array.length <= 1) return array;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     
     const mid = Math.floor(array.length / 2);
     const left = this.sort(array.slice(0, mid));
