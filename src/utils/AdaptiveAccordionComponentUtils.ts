@@ -21,6 +21,11 @@ export const validatePassword = (password: string): {{
         errors.push('Password must contain at least one lowercase letter');
     }}
     
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     if (!/\d/.test(password)) {{
         errors.push('Password must contain at least one number');
     }}
