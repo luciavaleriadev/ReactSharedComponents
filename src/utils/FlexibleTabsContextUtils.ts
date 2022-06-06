@@ -65,6 +65,11 @@ export const CustomMenuViewProvider: React.FC<{ children: ReactNode }> = ({ chil
  * curl -X POST http://api.example.com/data \
  *   -H "Content-Type: application/json" \
  *   -d '{"name": "Example", "description": "Test data"}'
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  */
     return (
         <CustomMenuViewContext.Provider value={ state, dispatch }>
