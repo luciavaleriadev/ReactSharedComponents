@@ -13,6 +13,13 @@ interface InteractiveFormViewAction {
 
 const initialState: InteractiveFormViewState = {
     isLoading: false,
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     data: null,
     error: null
 };
