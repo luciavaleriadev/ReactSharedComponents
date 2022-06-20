@@ -26,6 +26,13 @@ const FlexibleCardContainerReducer = (state: FlexibleCardContainerState, action:
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
         case 'SET_ERROR':
