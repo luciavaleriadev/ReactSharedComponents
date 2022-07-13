@@ -1,48 +1,32 @@
-import { useState, useEffect, useRef } from 'react';
+export const formatDate = (date: Date): string => {{
+    return new Intl.DateTimeFormat('en-US', {{
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    }}).format(date);
+}};
 
-export const useDynamicListHook = (delay: number = 1000) => {
-    const [isActive, setIsActive] = useState(false);
-    const timeoutRef = useRef<NodeJS.Timeout>();
+export const debounce = <T extends (...args: any[]) => any>(
+    func: T,
+    delay: number
+): ((...args: Parameters<T>) => void) => {{
+    let timeoutId: NodeJS.Timeout;
+    return (...args: Parameters<T>) => {{
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => func(...args), delay);
+    }};
+}};
 
-    const start = () => {
-        setIsActive(true);
-        timeoutRef.current = setTimeout(() => {
-            setIsActive(false);
-        }, delay);
-    };
-
-    const stop = () => {
-        setIsActive(false);
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-    };
-
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, []);
-
-// Refactor: Implement compound component pattern
-const Form = ({ children, onSubmit }: FormProps) => {
-  const [formData, setFormData] = useState({});
-  
-  const contextValue = useMemo(() => ({
-    formData,
-    setField: (name: string, value: any) => {
-      setFormData(prev => ({ ...prev, [name]: value }));
-    }
-  }), [formData]);
-  
-  return (
-    <FormContext.Provider value={contextValue}>
-      <form onSubmit={onSubmit}>{children}</form>
-    </FormContext.Provider>
-  );
-};
-
-    return { isActive, start, stop };
-};
+export const throttle = <T extends (...args: any[]) => any>(
+    func: T,
+    limit: number
+): ((...args: Parameters<T>) => void) => {{
+    let inThrottle: boolean;
+    return (...args: Parameters<T>) => {{
+        if (!inThrottle) {{
+            func(...args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }}
+    }};
+}};
