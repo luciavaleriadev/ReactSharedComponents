@@ -22,6 +22,11 @@ const App = () => {
       {showHeavy && (
         <Suspense fallback={<div>Loading...</div>}>
           <LazyComponent />
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         </Suspense>
       )}
     </div>
