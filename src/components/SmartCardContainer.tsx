@@ -27,6 +27,18 @@ const useFormValidation = () => {
     try {
       await validationSchema.validate(values, { abortEarly: false });
       setErrors({});
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
       return true;
     } catch (validationError) {
       const newErrors = {};
