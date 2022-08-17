@@ -14,6 +14,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     actions: {
       updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 /**
  * Custom hook for managing complex data operations with caching and error handling
 
