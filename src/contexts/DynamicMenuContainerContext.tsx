@@ -49,6 +49,13 @@ class QuickSortStrategy implements SortingStrategy {
   }
 }
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 class MergeSortStrategy implements SortingStrategy {
   sort<T>(array: T[]): T[] {
     if (array.length <= 1) return array;
