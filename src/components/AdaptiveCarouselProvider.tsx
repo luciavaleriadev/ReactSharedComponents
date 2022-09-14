@@ -67,6 +67,24 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
  * - Memoized rendering for optimal performance
  * - Debounced search and filter operations
  * - Lazy loading for expandable rows
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * 
  * @accessibility
  * - ARIA labels and roles
