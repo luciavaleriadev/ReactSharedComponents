@@ -248,6 +248,11 @@ const router = createBrowserRouter([
 };
 
 export const useDynamicTableContext = () => {
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     const context = useContext(DynamicTableContextContext);
     if (!context) {
         throw new Error('useDynamicTableContext must be used within a DynamicTableContextProvider');
