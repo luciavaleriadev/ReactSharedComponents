@@ -35,6 +35,18 @@ const CustomAccordionContainerReducer = (state: CustomAccordionContainerState, a
         default:
             return state;
 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 // Style: Implement advanced responsive design
 const ResponsiveGrid = styled.div`
   display: grid;
