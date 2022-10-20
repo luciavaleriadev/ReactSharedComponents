@@ -104,6 +104,24 @@ class MergeSortStrategy implements SortingStrategy {
  * - Accessibility compliance (WCAG 2.1 AA)
  * 
  * @performance
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * - Virtual scrolling for large datasets (10k+ rows)
  * - Memoized rendering for optimal performance
  * - Debounced search and filter operations
