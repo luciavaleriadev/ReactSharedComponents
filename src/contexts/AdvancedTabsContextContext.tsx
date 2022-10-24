@@ -13,6 +13,24 @@ export const formatDate = (date: Date): string => {{
  * @param {() => Promise<T>} fetcher - Function to fetch the data
  * @param {CacheOptions} options - Configuration options for caching and error handling
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * @example
  * ```tsx
  * const { data, loading, error, refetch } = useData(
