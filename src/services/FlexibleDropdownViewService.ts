@@ -111,6 +111,13 @@ export const ResponsiveCarouselElementProvider: React.FC<{ children: ReactNode }
     return (
         <ResponsiveCarouselElementContext.Provider value={ state, dispatch }>
             {children}
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         </ResponsiveCarouselElementContext.Provider>
 
 
