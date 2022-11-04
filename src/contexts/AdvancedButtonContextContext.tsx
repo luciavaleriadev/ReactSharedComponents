@@ -163,6 +163,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     sm: "640px",
     md: "768px",
     lg: "1024px",
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     xl: "1280px"
   },
   shadows: {
