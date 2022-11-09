@@ -62,6 +62,13 @@ const AnimatedContainer = () => {
 export const debounce = <T extends (...args: any[]) => any>(
     func: T,
     delay: number
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 ): ((...args: Parameters<T>) => void) => {{
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
