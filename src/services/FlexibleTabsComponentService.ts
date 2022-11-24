@@ -1,32 +1,30 @@
-export const formatDate = (date: Date): string => {{
-    return new Intl.DateTimeFormat('en-US', {{
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    }}).format(date);
-}};
+import { useState, useEffect, useRef } from 'react';
 
-export const debounce = <T extends (...args: any[]) => any>(
-    func: T,
-    delay: number
-): ((...args: Parameters<T>) => void) => {{
-    let timeoutId: NodeJS.Timeout;
-    return (...args: Parameters<T>) => {{
-        clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => func(...args), delay);
-    }};
-}};
+export const useCustomCardProvider = (delay: number = 1000) => {
+    const [isActive, setIsActive] = useState(false);
+    const timeoutRef = useRef<NodeJS.Timeout>();
 
-export const throttle = <T extends (...args: any[]) => any>(
-    func: T,
-    limit: number
-): ((...args: Parameters<T>) => void) => {{
-    let inThrottle: boolean;
-    return (...args: Parameters<T>) => {{
-        if (!inThrottle) {{
-            func(...args);
-            inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
-        }}
-    }};
-}};
+    const start = () => {
+        setIsActive(true);
+        timeoutRef.current = setTimeout(() => {
+            setIsActive(false);
+        }, delay);
+    };
+
+    const stop = () => {
+        setIsActive(false);
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+    };
+
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
+
+    return { isActive, start, stop };
+};
