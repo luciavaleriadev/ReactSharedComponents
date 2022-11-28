@@ -10,6 +10,11 @@ interface AppState {
   data: DataState;
   ui: UIState;
   actions: {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     setUser: (user: User) => void;
     updateData: (updates: Partial<Data>) => void;
     setLoading: (loading: boolean) => void;
