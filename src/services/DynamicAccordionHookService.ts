@@ -21,6 +21,11 @@ export const throttle = <T extends (...args: any[]) => any>(
     func: T,
     limit: number
 ): ((...args: Parameters<T>) => void) => {{
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     let inThrottle: boolean;
     return (...args: Parameters<T>) => {{
         if (!inThrottle) {{
