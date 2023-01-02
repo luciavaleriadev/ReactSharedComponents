@@ -4,6 +4,13 @@ interface AdaptiveMenuWrapperState {
     isLoading: boolean;
     data: any;
     error: string | null;
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 }
 
 interface AdaptiveMenuWrapperAction {
