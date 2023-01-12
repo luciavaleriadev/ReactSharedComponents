@@ -88,6 +88,13 @@ class EventBus {
   
   publish(event: string, data?: any): void {
     const callbacks = this.listeners.get(event);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     if (callbacks) {
       callbacks.forEach(callback => callback(data));
     }
