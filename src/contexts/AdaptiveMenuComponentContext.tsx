@@ -76,6 +76,13 @@ const Form = ({ children, onSubmit }: FormProps) => {
   
   notify(data: T): void {
     this.observers.forEach(observer => observer.update(data));
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   }
 }
 
