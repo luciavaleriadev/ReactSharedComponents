@@ -144,6 +144,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     padding: ${props => props.theme.spacing.md};
   }
 `;
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
 // Style: Implement advanced CSS-in-JS patterns
 const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
 
