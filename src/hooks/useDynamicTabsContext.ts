@@ -1,28 +1,28 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-interface AdaptiveModalContextState {
+interface InteractiveTabsContainerState {
     isLoading: boolean;
     data: any;
     error: string | null;
 }
 
-interface AdaptiveModalContextAction {
+interface InteractiveTabsContainerAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 }
 
-const initialState: AdaptiveModalContextState = {
+const initialState: InteractiveTabsContainerState = {
     isLoading: false,
     data: null,
     error: null
 };
 
-const AdaptiveModalContextContext = createContext<{
-    state: AdaptiveModalContextState;
-    dispatch: React.Dispatch<AdaptiveModalContextAction>;
+const InteractiveTabsContainerContext = createContext<{
+    state: InteractiveTabsContainerState;
+    dispatch: React.Dispatch<InteractiveTabsContainerAction>;
 } | undefined>(undefined);
 
-const AdaptiveModalContextReducer = (state: AdaptiveModalContextState, action: AdaptiveModalContextAction): AdaptiveModalContextState => {
+const InteractiveTabsContainerReducer = (state: InteractiveTabsContainerState, action: InteractiveTabsContainerAction): InteractiveTabsContainerState => {
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
@@ -37,20 +37,20 @@ const AdaptiveModalContextReducer = (state: AdaptiveModalContextState, action: A
     }
 };
 
-export const AdaptiveModalContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(AdaptiveModalContextReducer, initialState);
+export const InteractiveTabsContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(InteractiveTabsContainerReducer, initialState);
 
     return (
-        <AdaptiveModalContextContext.Provider value={ state, dispatch }>
+        <InteractiveTabsContainerContext.Provider value={ state, dispatch }>
             {children}
-        </AdaptiveModalContextContext.Provider>
+        </InteractiveTabsContainerContext.Provider>
     );
 };
 
-export const useAdaptiveModalContext = () => {
-    const context = useContext(AdaptiveModalContextContext);
+export const useInteractiveTabsContainer = () => {
+    const context = useContext(InteractiveTabsContainerContext);
     if (!context) {
-        throw new Error('useAdaptiveModalContext must be used within a AdaptiveModalContextProvider');
+        throw new Error('useInteractiveTabsContainer must be used within a InteractiveTabsContainerProvider');
     }
     return context;
 };
