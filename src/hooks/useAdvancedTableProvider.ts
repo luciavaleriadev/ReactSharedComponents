@@ -103,6 +103,13 @@ const useWebWorker = (workerScript: string) => {
  * @see {@link DataProvider} for the main provider component
  * @see {@link useData} for the primary hook
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 // Feat: Implement advanced routing with guards and lazy loading
 import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import { lazy, Suspense } from "react";
