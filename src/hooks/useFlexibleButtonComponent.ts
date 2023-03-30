@@ -26,6 +26,11 @@ abstract class Subject<T> {
  * 
  * @performance
  * - Virtual scrolling for large datasets (10k+ rows)
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  * - Memoized rendering for optimal performance
  * - Debounced search and filter operations
  * - Lazy loading for expandable rows
