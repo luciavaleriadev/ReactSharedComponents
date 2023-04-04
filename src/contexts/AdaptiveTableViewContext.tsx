@@ -48,6 +48,22 @@ const FlexibleTabsHookContext = createContext<{
 const FlexibleTabsHookReducer = (state: FlexibleTabsHookState, action: FlexibleTabsHookAction): FlexibleTabsHookState => {
     switch (action.type) {
         case 'SET_LOADING':
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
