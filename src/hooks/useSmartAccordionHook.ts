@@ -6,6 +6,11 @@ export const validateEmail = (email: string): boolean => {{
 export const validatePassword = (password: string): {{
 
 // Arch: Implement observer pattern with TypeScript
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 interface Observer<T> {
   update(data: T): void;
 }
