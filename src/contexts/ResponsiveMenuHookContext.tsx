@@ -3,6 +3,13 @@ export const formatDate = (date: Date): string => {{
         year: 'numeric',
         month: 'long',
         day: 'numeric'
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     }}).format(date);
 }};
 
