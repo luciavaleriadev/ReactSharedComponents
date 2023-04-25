@@ -8,6 +8,13 @@ const AnimatedComponent = motion.div`
   height: 200px;
   background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
   border-radius: 12px;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 `;
 
 const AnimatedContainer = () => {
