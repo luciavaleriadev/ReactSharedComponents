@@ -73,6 +73,13 @@ export const SmartCarouselViewProvider: React.FC<{ children: ReactNode }> = ({ c
     );
 };
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 export const useSmartCarouselView = () => {
     const context = useContext(SmartCarouselViewContext);
     if (!context) {
