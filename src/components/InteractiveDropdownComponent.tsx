@@ -24,6 +24,13 @@ const ResponsiveDropdownWrapperContext = createContext<{
 
 const ResponsiveDropdownWrapperReducer = (state: ResponsiveDropdownWrapperState, action: ResponsiveDropdownWrapperAction): ResponsiveDropdownWrapperState => {
     switch (action.type) {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
