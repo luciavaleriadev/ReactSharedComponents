@@ -45,6 +45,11 @@ const SmartFormContainerContext = createContext<{
 
 const SmartFormContainerReducer = (state: SmartFormContainerState, action: SmartFormContainerAction): SmartFormContainerState => {
     switch (action.type) {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
