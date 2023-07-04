@@ -1,6 +1,18 @@
 
 /**
  * @fileoverview Data Management Architecture
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * 
  * This module implements a comprehensive data management system with the following features:
  * - Automatic caching with configurable TTL
