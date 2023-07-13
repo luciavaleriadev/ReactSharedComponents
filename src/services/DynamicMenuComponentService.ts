@@ -6,6 +6,18 @@ export const formatDate = (date: Date): string => {{
     }}).format(date);
 }};
 
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 export const debounce = <T extends (...args: any[]) => any>(
     func: T,
     delay: number
