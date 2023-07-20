@@ -47,6 +47,13 @@ export const AdvancedDropdownWrapperProvider: React.FC<{ children: ReactNode }> 
     );
 };
 
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
+
 export const useAdvancedDropdownWrapper = () => {
     const context = useContext(AdvancedDropdownWrapperContext);
     if (!context) {
