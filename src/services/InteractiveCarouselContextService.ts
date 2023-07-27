@@ -11,6 +11,13 @@ export const useInteractiveMenuHook = (delay: number = 1000) => {
         }, delay);
     };
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     const stop = () => {
         setIsActive(false);
         if (timeoutRef.current) {
