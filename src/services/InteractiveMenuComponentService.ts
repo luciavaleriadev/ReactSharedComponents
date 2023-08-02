@@ -70,6 +70,11 @@ class DataSubject extends Subject<Data> {
 }
             return initialState;
         default:
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
             return state;
     }
 };
