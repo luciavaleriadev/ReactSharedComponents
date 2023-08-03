@@ -53,6 +53,74 @@ export const CustomMenuViewProvider: React.FC<{ children: ReactNode }> = ({ chil
  * 
  * @apiSuccess {String} id Unique identifier for the created entry
  * @apiSuccess {String} name The name of the entry
+
+// Feat: Implement advanced routing with guards and lazy loading
+import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { lazy, Suspense } from "react";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Settings = lazy(() => import("./pages/Settings"));
+
+// Route guards
+const RequireAuth = ({ children }: { children: React.ReactNode }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
+  const { user } = useAuth();
+  
+  if (!user || !roles.includes(user.role)) {
+    return <Navigate to="/unauthorized" replace />;
+  }
+  
+  return <>{children}</>;
+};
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RequireAuth><Layout /></RequireAuth>,
+    children: [
+      {
+        path: "dashboard",
+        element: (
+          <Suspense fallback={<LoadingSpinner />}>
+            <Dashboard />
+          </Suspense>
+        )
+      },
+      {
+        path: "profile",
+        element: (
+          <Suspense fallback={<LoadingSpinner />}>
+            <Profile />
+          </Suspense>
+        )
+      },
+      {
+        path: "settings",
+        element: (
+          <RequireRole roles={["admin", "manager"]}>
+            <Suspense fallback={<LoadingSpinner />}>
+              <Settings />
+            </Suspense>
+          </RequireRole>
+        )
+      }
+    ]
+  }
+]);
  * @apiSuccess {String} description The description of the entry
  * @apiSuccess {Date} createdAt Creation timestamp
  * @apiSuccess {Date} updatedAt Last update timestamp
