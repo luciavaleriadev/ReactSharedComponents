@@ -59,6 +59,13 @@ class DataSubject extends Subject<Data> {
   private data: Data | null = null;
   
   setData(data: Data): void {
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     this.data = data;
     this.notify(data);
   }
