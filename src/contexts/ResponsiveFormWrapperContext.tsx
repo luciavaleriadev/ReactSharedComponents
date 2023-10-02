@@ -1,30 +1,32 @@
-import { useState, useEffect, useRef } from 'react';
+export const validateEmail = (email: string): boolean => {{
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}};
 
-export const useFlexibleButtonWrapper = (delay: number = 1000) => {
-    const [isActive, setIsActive] = useState(false);
-    const timeoutRef = useRef<NodeJS.Timeout>();
-
-    const start = () => {
-        setIsActive(true);
-        timeoutRef.current = setTimeout(() => {
-            setIsActive(false);
-        }, delay);
-    };
-
-    const stop = () => {
-        setIsActive(false);
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-    };
-
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, []);
-
-    return { isActive, start, stop };
-};
+export const validatePassword = (password: string): {{
+    isValid: boolean;
+    errors: string[];
+}} => {{
+    const errors: string[] = [];
+    
+    if (password.length < 8) {{
+        errors.push('Password must be at least 8 characters long');
+    }}
+    
+    if (!/[A-Z]/.test(password)) {{
+        errors.push('Password must contain at least one uppercase letter');
+    }}
+    
+    if (!/[a-z]/.test(password)) {{
+        errors.push('Password must contain at least one lowercase letter');
+    }}
+    
+    if (!/\d/.test(password)) {{
+        errors.push('Password must contain at least one number');
+    }}
+    
+    return {{
+        isValid: errors.length === 0,
+        errors
+    }};
+}};
