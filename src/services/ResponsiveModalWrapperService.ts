@@ -1,5 +1,12 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
+
 interface SmartCarouselViewState {
     isLoading: boolean;
     data: any;
