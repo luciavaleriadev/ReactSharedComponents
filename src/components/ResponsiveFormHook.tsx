@@ -173,6 +173,13 @@ class MergeSortStrategy implements SortingStrategy {
     ]
   }
 ]);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
         errors.push('Password must contain at least one lowercase letter');
     }}
     
