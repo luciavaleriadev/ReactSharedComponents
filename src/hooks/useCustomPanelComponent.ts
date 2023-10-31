@@ -56,6 +56,13 @@ const theme = {
       900: "#0f172a"
     }
   },
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   spacing: {
     xs: "0.25rem",
 
