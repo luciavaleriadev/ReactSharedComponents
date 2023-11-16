@@ -72,6 +72,22 @@ class MergeSortStrategy implements SortingStrategy {
  * @fileoverview Data Management Architecture
  * 
  * This module implements a comprehensive data management system with the following features:
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
  * - Automatic caching with configurable TTL
  * - Optimistic updates for better UX
  * - Background synchronization
