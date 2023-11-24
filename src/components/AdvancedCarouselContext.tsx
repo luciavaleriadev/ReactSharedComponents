@@ -38,6 +38,13 @@ const AdvancedListContextReducer = (state: AdvancedListContextState, action: Adv
 };
 
 export const AdvancedListContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     const [state, dispatch] = useReducer(AdvancedListContextReducer, initialState);
 
     return (
