@@ -24,6 +24,18 @@ export const useSmartAccordionProvider = (delay: number = 1000) => {
  * @template T - The type of data being managed
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * @param {CacheOptions} options - Configuration options for caching and error handling
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
  * @example
