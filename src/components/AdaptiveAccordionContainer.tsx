@@ -106,6 +106,11 @@ const dataReducer = (state: State, action: Action): State => {
       100: "#f1f5f9",
       500: "#64748b",
       900: "#0f172a"
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     }
   },
 
