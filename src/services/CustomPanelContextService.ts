@@ -26,6 +26,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
   
   const visibleItems = useMemo(() => {
     const startIndex = Math.floor(scrollTop / itemHeight);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
     return items.slice(startIndex, endIndex);
   }, [scrollTop, itemHeight, containerHeight, items]);
