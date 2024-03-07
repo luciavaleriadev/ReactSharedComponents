@@ -1,30 +1,56 @@
-import { useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-export const useInteractiveAccordionElement = (initialValue: any) => {
-    const [value, setValue] = useState(initialValue);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<Error | null>(null);
+interface AdvancedDropdownWrapperState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
 
-    const updateValue = useCallback(async (newValue: any) => {
-        setIsLoading(true);
-        setError(null);
-        try {
-            // Simulate async operation
-            await new Promise(resolve => setTimeout(resolve, 100));
-            setValue(newValue);
-        } catch (err) {
-            setError(err instanceof Error ? err : new Error('Unknown error'));
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
+interface AdvancedDropdownWrapperAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
 
-    useEffect(() => {
-        // Cleanup effect
-        return () => {
-            setValue(initialValue);
-        };
-    }, [initialValue]);
+const initialState: AdvancedDropdownWrapperState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
 
-    return { value, setValue: updateValue, isLoading, error };
+const AdvancedDropdownWrapperContext = createContext<{
+    state: AdvancedDropdownWrapperState;
+    dispatch: React.Dispatch<AdvancedDropdownWrapperAction>;
+} | undefined>(undefined);
+
+const AdvancedDropdownWrapperReducer = (state: AdvancedDropdownWrapperState, action: AdvancedDropdownWrapperAction): AdvancedDropdownWrapperState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const AdvancedDropdownWrapperProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdvancedDropdownWrapperReducer, initialState);
+
+    return (
+        <AdvancedDropdownWrapperContext.Provider value={ state, dispatch }>
+            {children}
+        </AdvancedDropdownWrapperContext.Provider>
+    );
+};
+
+export const useAdvancedDropdownWrapper = () => {
+    const context = useContext(AdvancedDropdownWrapperContext);
+    if (!context) {
+        throw new Error('useAdvancedDropdownWrapper must be used within a AdvancedDropdownWrapperProvider');
+    }
+    return context;
 };
