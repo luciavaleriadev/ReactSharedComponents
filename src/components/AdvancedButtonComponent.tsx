@@ -33,6 +33,24 @@ const ResponsiveGrid = styled.div`
   padding: ${props => props.theme.spacing.xl};
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: ${props => props.theme.spacing.md};
     padding: ${props => props.theme.spacing.lg};
