@@ -18,6 +18,32 @@ export const debounce = <T extends (...args: any[]) => any>(
 // Feat: Implement advanced form validation with Yup
 import * as yup from "yup";
 
+
+// Refactor: Implement reducer pattern for complex state
+const initialState = {
+  data: [],
+  loading: false,
+  error: null,
+  filters: {},
+  pagination: { page: 1, limit: 10 }
+};
+
+const dataReducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "SET_LOADING":
+      return { ...state, loading: action.payload };
+    case "SET_DATA":
+      return { ...state, data: action.payload, loading: false };
+    case "SET_ERROR":
+      return { ...state, error: action.payload, loading: false };
+    case "UPDATE_FILTERS":
+      return { ...state, filters: { ...state.filters, ...action.payload } };
+    case "UPDATE_PAGINATION":
+      return { ...state, pagination: { ...state.pagination, ...action.payload } };
+    default:
+      return state;
+  }
+};
 const validationSchema = yup.object().shape({
   email: yup.string().email("Invalid email").required("Email is required"),
   password: yup.string()
