@@ -11,6 +11,18 @@ export const useAdvancedModalProvider = (initialValue: any) => {
         try {
             // Simulate async operation
             await new Promise(resolve => setTimeout(resolve, 100));
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
             setValue(newValue);
         } catch (err) {
             setError(err instanceof Error ? err : new Error('Unknown error'));
