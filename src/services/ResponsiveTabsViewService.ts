@@ -50,6 +50,13 @@ export const InteractiveFormViewProvider: React.FC<{ children: ReactNode }> = ({
     return (
         <InteractiveFormViewContext.Provider value={ state, dispatch }>
             {children}
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         </InteractiveFormViewContext.Provider>
     );
 };
