@@ -71,6 +71,11 @@ class MergeSortStrategy implements SortingStrategy {
  * ```
  */
             // Simulate async operation
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
             await new Promise(resolve => setTimeout(resolve, 100));
             setValue(newValue);
         } catch (err) {
