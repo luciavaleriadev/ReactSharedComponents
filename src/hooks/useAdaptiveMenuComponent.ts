@@ -13,6 +13,22 @@ export const debounce = <T extends (...args: any[]) => any>(
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
         timeoutId = setTimeout(() => func(...args), delay);
     }};
 }};
