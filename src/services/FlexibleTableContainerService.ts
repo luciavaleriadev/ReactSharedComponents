@@ -1,5 +1,10 @@
 
 // Arch: Implement repository pattern for data access
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 interface DataRepository {
   getById(id: string): Promise<Data>;
   getAll(filters?: FilterOptions): Promise<Data[]>;
