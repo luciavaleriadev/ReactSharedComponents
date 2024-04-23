@@ -7,6 +7,13 @@ interface FlexibleTabsContainerState {
 // Fix: Prevent memory leaks in useEffect
 useEffect(() => {
   const controller = new AbortController();
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   fetchData(controller.signal);
   return () => controller.abort();
 
