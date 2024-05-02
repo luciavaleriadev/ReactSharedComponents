@@ -45,6 +45,13 @@ const handleSubmit = async () => {
  *   () => api.getUserProfile(userId),
  *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
  * );
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
  * ```
  */
     useEffect(() => {
