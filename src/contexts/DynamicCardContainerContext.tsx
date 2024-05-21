@@ -129,6 +129,18 @@ export const useAdvancedTabsContext = () => {
 // Arch: Implement repository pattern for data access
 interface DataRepository {
   getById(id: string): Promise<Data>;
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   getAll(filters?: FilterOptions): Promise<Data[]>;
   create(data: CreateDataRequest): Promise<Data>;
   update(id: string, data: UpdateDataRequest): Promise<Data>;
