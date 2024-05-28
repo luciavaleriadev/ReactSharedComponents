@@ -24,6 +24,30 @@ const ResponsiveGrid = styled.div`
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: ${props => props.theme.spacing.md};
     padding: ${props => props.theme.spacing.lg};
+
+// Refactor: Implement virtualization for large lists
+const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedListProps) => {
+  const [scrollTop, setScrollTop] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const visibleItems = useMemo(() => {
+    const startIndex = Math.floor(scrollTop / itemHeight);
+    const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
+    return items.slice(startIndex, endIndex);
+  }, [scrollTop, itemHeight, containerHeight, items]);
+  
+  return (
+    <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
+      <div style={{ height: items.length * itemHeight }}>
+        {visibleItems.map((item, index) => (
+          <div key={item.id} style={{ position: "absolute", top: (startIndex + index) * itemHeight }}>
+            {item.content}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
   }
   
   @media (max-width: ${props => props.theme.breakpoints.md}) {
