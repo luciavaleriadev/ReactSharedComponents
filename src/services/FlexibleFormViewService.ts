@@ -14,6 +14,13 @@ interface AdvancedCardWrapperAction {
 const initialState: AdvancedCardWrapperState = {
     isLoading: false,
     data: null,
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     error: null
 };
 
