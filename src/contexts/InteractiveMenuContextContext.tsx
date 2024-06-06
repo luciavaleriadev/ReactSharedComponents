@@ -22,6 +22,18 @@ const CustomTabsContextContext = createContext<{
     dispatch: React.Dispatch<CustomTabsContextAction>;
 } | undefined>(undefined);
 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 const CustomTabsContextReducer = (state: CustomTabsContextState, action: CustomTabsContextAction): CustomTabsContextState => {
     switch (action.type) {
         case 'SET_LOADING':
