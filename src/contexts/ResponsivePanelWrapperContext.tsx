@@ -13,6 +13,11 @@ export const debounce = <T extends (...args: any[]) => any>(
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         timeoutId = setTimeout(() => func(...args), delay);
     }};
 }};
