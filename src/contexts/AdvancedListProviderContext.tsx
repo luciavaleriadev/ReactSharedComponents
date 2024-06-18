@@ -40,6 +40,11 @@ const dataReducer = (state: State, action: Action): State => {
     case "UPDATE_PAGINATION":
       return { ...state, pagination: { ...state.pagination, ...action.payload } };
     default:
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
       return state;
   }
 };
