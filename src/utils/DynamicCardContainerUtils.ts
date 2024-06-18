@@ -90,6 +90,28 @@ export const SmartAccordionElementProvider: React.FC<{ children: ReactNode }> = 
 export const useSmartAccordionElement = () => {
     const context = useContext(SmartAccordionElementContext);
     if (!context) {
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
         throw new Error('useSmartAccordionElement must be used within a SmartAccordionElementProvider');
     }
     return context;
