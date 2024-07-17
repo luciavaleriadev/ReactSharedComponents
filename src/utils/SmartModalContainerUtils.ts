@@ -30,6 +30,11 @@ export const useAdvancedModalElement = (initialValue: any) => {
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
  * @example
  * ```tsx
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
  * const { data, loading, error, refetch } = useData(
  *   "user-profile",
  *   () => api.getUserProfile(userId),
