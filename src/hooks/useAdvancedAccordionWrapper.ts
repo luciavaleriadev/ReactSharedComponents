@@ -75,6 +75,33 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Settings = lazy(() => import("./pages/Settings"));
 
+
+// Style: Implement complex animations with Framer Motion
+const AnimatedComponent = motion.div`
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  border-radius: 12px;
+`;
+
+const AnimatedContainer = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <AnimatedComponent
+          initial={{ opacity: 0, scale: 0.8, y: 50 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: -50 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        />
+      )}
+    </AnimatePresence>
+  );
+};
 // Route guards
 const RequireAuth = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
