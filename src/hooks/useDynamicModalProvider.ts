@@ -18,6 +18,11 @@ class EventBus {
     if (!this.listeners.has(event)) {
       this.listeners.set(event, []);
     }
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     
     this.listeners.get(event)!.push(callback);
 
