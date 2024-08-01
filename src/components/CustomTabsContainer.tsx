@@ -18,6 +18,13 @@ export const debounce = <T extends (...args: any[]) => any>(
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
         timeoutId = setTimeout(() => func(...args), delay);
     }};
 }};
