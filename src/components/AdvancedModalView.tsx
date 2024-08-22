@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
+
 export const useFlexibleModalHook = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout>();
