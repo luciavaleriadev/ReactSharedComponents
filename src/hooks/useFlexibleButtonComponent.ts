@@ -1,28 +1,28 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-interface DynamicAccordionWrapperState {
+interface CustomModalContextState {
     isLoading: boolean;
     data: any;
     error: string | null;
 }
 
-interface DynamicAccordionWrapperAction {
+interface CustomModalContextAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 }
 
-const initialState: DynamicAccordionWrapperState = {
+const initialState: CustomModalContextState = {
     isLoading: false,
     data: null,
     error: null
 };
 
-const DynamicAccordionWrapperContext = createContext<{
-    state: DynamicAccordionWrapperState;
-    dispatch: React.Dispatch<DynamicAccordionWrapperAction>;
+const CustomModalContextContext = createContext<{
+    state: CustomModalContextState;
+    dispatch: React.Dispatch<CustomModalContextAction>;
 } | undefined>(undefined);
 
-const DynamicAccordionWrapperReducer = (state: DynamicAccordionWrapperState, action: DynamicAccordionWrapperAction): DynamicAccordionWrapperState => {
+const CustomModalContextReducer = (state: CustomModalContextState, action: CustomModalContextAction): CustomModalContextState => {
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
@@ -37,20 +37,20 @@ const DynamicAccordionWrapperReducer = (state: DynamicAccordionWrapperState, act
     }
 };
 
-export const DynamicAccordionWrapperProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(DynamicAccordionWrapperReducer, initialState);
+export const CustomModalContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(CustomModalContextReducer, initialState);
 
     return (
-        <DynamicAccordionWrapperContext.Provider value={ state, dispatch }>
+        <CustomModalContextContext.Provider value={ state, dispatch }>
             {children}
-        </DynamicAccordionWrapperContext.Provider>
+        </CustomModalContextContext.Provider>
     );
 };
 
-export const useDynamicAccordionWrapper = () => {
-    const context = useContext(DynamicAccordionWrapperContext);
+export const useCustomModalContext = () => {
+    const context = useContext(CustomModalContextContext);
     if (!context) {
-        throw new Error('useDynamicAccordionWrapper must be used within a DynamicAccordionWrapperProvider');
+        throw new Error('useCustomModalContext must be used within a CustomModalContextProvider');
     }
     return context;
 };
