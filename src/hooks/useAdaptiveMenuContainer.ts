@@ -1,64 +1,56 @@
-print('Hello World')
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-// Refactor: Implement virtualization for large lists
-const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedListProps) => {
-  const [scrollTop, setScrollTop] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const visibleItems = useMemo(() => {
-    const startIndex = Math.floor(scrollTop / itemHeight);
-    const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
-    return items.slice(startIndex, endIndex);
-  }, [scrollTop, itemHeight, containerHeight, items]);
-  
+interface AdaptiveCardContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
 
-/**
- * @component DataTable
- * @description A high-performance, feature-rich data table component with sorting, filtering, pagination, and virtualization
- * 
- * @features
- * - Sortable columns with custom sort functions
- * - Advanced filtering with multiple filter types
- * - Server-side pagination with configurable page sizes
- * - Row selection with bulk operations
- * - Column resizing and reordering
- * - Export functionality (CSV, Excel)
- * - Keyboard navigation support
- * - Accessibility compliance (WCAG 2.1 AA)
- * 
- * @performance
- * - Virtual scrolling for large datasets (10k+ rows)
- * - Memoized rendering for optimal performance
- * - Debounced search and filter operations
- * - Lazy loading for expandable rows
- * 
- * @accessibility
- * - ARIA labels and roles
- * - Keyboard navigation (arrow keys, enter, space)
- * - Screen reader support
- * - High contrast mode support
- * 
- * @example
- * ```tsx
- * <DataTable
- *   data={users}
- *   columns={columns}
- *   onRowSelect={handleRowSelect}
- *   onSort={handleSort}
- *   onFilter={handleFilter}
- *   pagination={{ page: 1, pageSize: 20, total: 1000 }}
- * />
- * ```
- */
-  return (
-    <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
-      <div style={{ height: items.length * itemHeight }}>
-        {visibleItems.map((item, index) => (
-          <div key={item.id} style={{ position: "absolute", top: (startIndex + index) * itemHeight }}>
-            {item.content}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+interface AdaptiveCardContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdaptiveCardContextState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const AdaptiveCardContextContext = createContext<{
+    state: AdaptiveCardContextState;
+    dispatch: React.Dispatch<AdaptiveCardContextAction>;
+} | undefined>(undefined);
+
+const AdaptiveCardContextReducer = (state: AdaptiveCardContextState, action: AdaptiveCardContextAction): AdaptiveCardContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const AdaptiveCardContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdaptiveCardContextReducer, initialState);
+
+    return (
+        <AdaptiveCardContextContext.Provider value={ state, dispatch }>
+            {children}
+        </AdaptiveCardContextContext.Provider>
+    );
+};
+
+export const useAdaptiveCardContext = () => {
+    const context = useContext(AdaptiveCardContextContext);
+    if (!context) {
+        throw new Error('useAdaptiveCardContext must be used within a AdaptiveCardContextProvider');
+    }
+    return context;
 };
