@@ -161,6 +161,13 @@ const App = () => {
       <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
       {showHeavy && (
         <Suspense fallback={<div>Loading...</div>}>
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
           <LazyComponent />
         </Suspense>
       )}
