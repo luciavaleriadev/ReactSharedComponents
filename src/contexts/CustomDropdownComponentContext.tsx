@@ -22,6 +22,18 @@ export const useFlexibleMenuElement = (initialValue: any) => {
     useEffect(() => {
         // Cleanup effect
         return () => {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
             setValue(initialValue);
         };
     }, [initialValue]);
